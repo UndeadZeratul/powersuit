@@ -1323,9 +1323,9 @@ class HDPowersuitEditor : hdweapon
 						}
 						else if (player.cmd.buttons & BT_USER4)
 						{
-							hdarmour armorvar = hdarmour(findinventory("hdarmour"));
+							BattleArmour bluearmour = BattleArmour(findinventory("BattleArmour"));
 							
-							if (armorvar && armorvar.mega)
+							if (bluearmour)
 							{
 								invoker.actiontime = 350;
 								invoker.actionmessage = "Disassembling battle armor";
@@ -1333,10 +1333,10 @@ class HDPowersuitEditor : hdweapon
 								
 								if (invoker.actionprogress >= invoker.actiontime)
 								{
-									if (armorvar)
+									if (bluearmour)
 									{
-										int amount = armorvar.takemag(true);
-										int battleardur = amount-1000;
+										int amount = bluearmour.takemag(true);
+										int battleardur = amount;
 										A_GiveInventory("MogArmorPlate",max(battleardur/10,1));
 										//A_GiveInventory("MogArmorPlate",random(25-5,25-15));
 									}
@@ -1356,7 +1356,7 @@ class HDPowersuitEditor : hdweapon
 									{
 										A_WeaponMessage("That's enough parts for now.",70);
 									}
-									else */if (!armorvar)
+									else */if (!bluearmour)
 									{
 										A_WeaponMessage("You don't have any battle armor.",70);
 									}
